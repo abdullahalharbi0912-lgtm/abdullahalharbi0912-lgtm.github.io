@@ -341,6 +341,87 @@ const OWNER = {
 };
 
 // الباقات كما في SPEC القسم ٥. الأسعار بالريال. fromPrice = «يبدأ من».
+/* ───── صفحات القطاعات /for/<قطاع>/ (١٨ ديسمبر ٢٠٢٦) ─────
+   كل قطاع صفحة بعرض يخصه، تحمل الباقات المعلنة نفسها. لا أرقام نتائج ولا آراء ولا أعمال مخترعة:
+   النص يصف ما نبنيه فقط. الفئات في CATEGORIES تُربط بقطاع واحد على الأكثر. */
+const SECTORS = {
+  clinics: {
+    categories: ['clinic'],
+    ar: { name: 'العيادات والمراكز الطبية',
+      title: 'موقع لعيادتك يستقبل الحجز على واتساب',
+      meta: ['موقع لعيادتك أو مجمعك الطبي | عبدالله الحربي', 'موقع لعيادتك يعرض التخصصات والأطباء والموقع، وزر حجز يوصلك واتساب بالتخصص المطلوب. أسعار معلنة وتسليم واضح، لعيادات جدة والمملكة.'],
+      lede: 'المريض يبحث عن العيادة في Google ويقارن قبل ما يتصل. موقعك يعرض خدماتك بترتيب، ويخليه يحجز بضغطة بدل ما يشغل خط الاستقبال.',
+      pains: ['المريض يقارن بين عيادات في Google، ومن ما عنده موقع يطلع من القائمة', 'الاستقبال يرد كل يوم على نفس الأسئلة: الأسعار، المواعيد، الموقع', 'التخصصات والأطباء مبعثرة بين حسابات ورسائل بدل مكان واحد مرتب'],
+      gets: ['صفحة لكل تخصص أو خدمة بشرح واضح', 'تعريف بالأطباء والتخصصات بموافقتهم', 'زر حجز يوصل واتساب العيادة برسالة جاهزة فيها التخصص', 'الموقع على الخريطة وساعات الدوام', 'ربط بحساب Google للأعمال', 'سريع على الجوال بالعربي والإنجليزي'],
+      msg: 'أبغى موقع لعيادتي' },
+    en: { name: 'Clinics and medical centers',
+      title: 'A website for your clinic that takes bookings on WhatsApp',
+      meta: ['A website for your clinic or medical center | Abdullah Alharbi', 'A clinic website that lists specialties, doctors and location, with a booking button that reaches you on WhatsApp. Published prices and clear delivery.'],
+      lede: 'Patients search Google and compare clinics before they call. Your site presents your services clearly and lets them book in one tap instead of tying up your reception line.',
+      pains: ['Patients compare clinics on Google, and clinics without a website drop off the list', 'Reception answers the same questions every day: prices, hours, location', 'Specialties and doctors are scattered across accounts and messages instead of one tidy place'],
+      gets: ['A page for each specialty or service with a clear description', 'Doctors and specialties introduced, with their consent', 'A booking button that reaches the clinic on WhatsApp with the specialty already in the message', 'Map location and opening hours', 'Linked to your Google Business profile', 'Fast on mobile, in Arabic and English'],
+      msg: 'I would like a website for my clinic' },
+  },
+  'real-estate': {
+    categories: ['realestate'],
+    ar: { name: 'المكاتب العقارية',
+      title: 'موقع لمكتبك العقاري يعرض عقاراتك ويجيب لك المهتمين',
+      meta: ['موقع لمكتبك العقاري | عبدالله الحربي', 'موقع لمكتب عقار يعرض العقارات بصور ومواصفات وخريطة، وزر استفسار يوصلك واتساب بالعقار نفسه. أسعار معلنة وتسليم واضح.'],
+      lede: 'العميل يشوف عقاراتك متفرقة في السوشال ميديا ويضيع بينها. موقعك يجمعها في مكان واحد باسم مكتبك، وكل عقار يوصل منه المهتم لواتساب بنفس العقار.',
+      pains: ['العقارات منشورة في حسابات متفرقة ويصعب على العميل يرجع لها', 'نفس الأسئلة تتكرر على كل عقار: السعر، المساحة، الحي', 'لما أحد يبحث عن مكتبك في Google ما يلقى صفحة تعرّف فيه'],
+      gets: ['صفحة لكل عقار بصور ومواصفات وسعر وخريطة', 'تصنيف: بيع، إيجار، أراضي، تجاري', 'زر استفسار يوصل واتساب وفي الرسالة العقار نفسه', 'صفحة تعريف بالمكتب ورقم الترخيص إن حبيت تعرضه', 'ربط بحساب Google للأعمال', 'بالعربي والإنجليزي'],
+      msg: 'أبغى موقع لمكتبي العقاري' },
+    en: { name: 'Real estate offices',
+      title: 'A website for your real estate office that brings in interested buyers',
+      meta: ['A website for your real estate office | Abdullah Alharbi', 'A real estate office website listing properties with photos, details and a map, with an inquiry button that reaches you on WhatsApp about that exact property. Published prices.'],
+      lede: 'Buyers see your listings scattered across social accounts and lose track of them. Your site gathers them under your office name, and each property sends interested people to WhatsApp with that property in the message.',
+      pains: ['Listings are posted across different accounts and are hard for clients to come back to', 'The same questions repeat on every listing: price, area, neighbourhood', 'When someone searches for your office on Google, there is no page that introduces it'],
+      gets: ['A page for each property with photos, details, price and a map', 'Categories: sale, rent, land, commercial', 'An inquiry button that reaches WhatsApp with the property in the message', 'An office page with your license number if you want it shown', 'Linked to your Google Business profile', 'In Arabic and English'],
+      msg: 'I would like a website for my real estate office' },
+  },
+  contractors: {
+    categories: ['contracting', 'kitchens'],
+    ar: { name: 'المقاولات والديكور والمطابخ',
+      title: 'موقع لشركتك في المقاولات والديكور يعرض أعمالك',
+      meta: ['موقع لشركة مقاولات أو ديكور | عبدالله الحربي', 'موقع لشركة مقاولات أو ترميم أو ديكور أو مطابخ يعرض أعمالك الحقيقية ويستقبل طلب عرض السعر على واتساب بتفاصيل المشروع.'],
+      lede: 'العميل يطلب عروض من أكثر من شركة، ومن يعرض أعماله بترتيب يكسب الثقة قبل المكالمة. موقعك يعرض مشاريعك ويستقبل طلب العرض بتفاصيله.',
+      pains: ['صور مشاريعك مبعثرة في الجوال والواتساب والعميل ما يشوفها', 'العميل يقارن بين عروض وما عنده سبب يختارك قبل ما يكلمك', 'طلب عرض السعر يوصلك ناقص ولازم تسأل عن كل تفصيل'],
+      gets: ['معرض أعمال بصور مشاريعك الحقيقية وبموافقة أصحابها', 'نموذج طلب عرض سعر: نوع العمل، الحي، المساحة، يوصلك واتساب', 'صفحة لكل خدمة', 'مناطق الخدمة وطرق التواصل', 'ربط بحساب Google للأعمال', 'بالعربي والإنجليزي'],
+      msg: 'أبغى موقع لشركتي' },
+    en: { name: 'Contracting, interiors and kitchens',
+      title: 'A website for your contracting or interiors company that shows your work',
+      meta: ['A website for a contracting or interiors company | Abdullah Alharbi', 'A website for contracting, renovation, interiors or kitchens that shows your real projects and takes quote requests on WhatsApp with the project details.'],
+      lede: 'Clients request quotes from several companies, and the one that presents its work clearly earns trust before the first call. Your site shows your projects and takes quote requests with the details.',
+      pains: ['Project photos sit in phones and chats where clients never see them', 'Clients compare quotes and have no reason to pick you before they talk to you', 'Quote requests reach you incomplete, and you have to ask about every detail'],
+      gets: ['A gallery of your real projects, shown with the owners\' consent', 'A quote request form: type of work, neighbourhood, size, sent to you on WhatsApp', 'A page for each service', 'Service areas and ways to reach you', 'Linked to your Google Business profile', 'In Arabic and English'],
+      msg: 'I would like a website for my company' },
+  },
+  'home-services': {
+    categories: ['ac', 'cleaning', 'pest', 'moving'],
+    ar: { name: 'الخدمات المنزلية (مكيفات، تنظيف، مكافحة حشرات، نقل عفش)',
+      title: 'موقع لخدمتك المنزلية يخلي الزبون يطلبك بضغطة',
+      meta: ['موقع لشركة خدمات منزلية | عبدالله الحربي', 'موقع لشركة تنظيف أو صيانة مكيفات أو مكافحة حشرات أو نقل عفش، فيه زر طلب يوصلك واتساب بنوع الخدمة والحي. أسعار معلنة وتسليم واضح.'],
+      lede: 'الزبون يبحث عن الخدمة وقت ما يحتاجها ويتصل بأول من يلقاه. موقعك يعرض خدماتك ومناطقك، وزر الطلب يوصلك الخدمة والحي بدون ما تسأل.',
+      pains: ['الزبون يتصل بأول رقم يلقاه، ومن ما يظهر في البحث ما ينطلب', 'طلبات تضيع بين المكالمات الفايتة والرسائل', 'الخدمات والمناطق والأسعار تتكرر في كل مكالمة'],
+      gets: ['صفحة تعرض خدماتك ومناطق عملك وأوقاتك', 'زر اطلب الآن يوصل واتساب برسالة جاهزة: الخدمة والحي', 'أسعار تقريبية أو «ابتداءً من» إن حبيت', 'ربط بحساب Google للأعمال', 'سريع على الجوال', 'بالعربي والإنجليزي'],
+      msg: 'أبغى موقع لخدمتي' },
+    en: { name: 'Home services (AC, cleaning, pest control, moving)',
+      title: 'A website for your home service business that lets customers order in one tap',
+      meta: ['A website for a home services company | Abdullah Alharbi', 'A website for a cleaning, AC repair, pest control or moving company, with an order button that reaches you on WhatsApp with the service and neighbourhood. Published prices.'],
+      lede: 'Customers search for a service when they need it and call the first number they find. Your site lists your services and areas, and the order button sends you the service and neighbourhood without questions.',
+      pains: ['Customers call the first number they find, and companies missing from search do not get ordered', 'Requests get lost between missed calls and messages', 'Services, areas and prices come up again on every call'],
+      gets: ['A page listing your services, areas and working hours', 'An order-now button that reaches WhatsApp with the service and neighbourhood already written', 'Approximate or "from" prices if you want them', 'Linked to your Google Business profile', 'Fast on mobile', 'In Arabic and English'],
+      msg: 'I would like a website for my service' },
+  },
+};
+const SECTOR_SLUGS = Object.keys(SECTORS);
+const sectorOfCategory = cat => SECTOR_SLUGS.find(s => SECTORS[s].categories.includes(cat)) || null;
+const sectorPath = slug => '/for/' + slug + '/';
+// رمز الحملة في الرابط (?c=): أحرف لاتينية صغيرة وأرقام وشرطتان فقط، حتى ٤٠ حرفاً. غيره يُهمل.
+const normCampaign = v => { const s = String(v == null ? '' : v).toLowerCase().trim(); return /^[a-z0-9][a-z0-9_-]{0,39}$/.test(s) ? s : ''; };
+// وسم المصدر في آخر رسالة العميل لعبدالله على واتساب: يُعرف منه أي صفحة وحملة جاءت منها.
+const refTag = (...parts) => { const p = parts.map(normCampaign).filter(Boolean); return p.length ? '\n[ref:' + p.join('/') + ']' : ''; };
+
 const PACKAGES = [
   {
     id: 'page', price: 799, fromPrice: false, days: 5, deposit: [50, 50],
@@ -547,7 +628,18 @@ function normSiteUrl(u) {
 }
 // رابط نظيف قصير. الرابط المخصص بالاسم يظهر في واتساب حروفاً مشفّرة طويلة (%D9%85...) فيبدو احتيالاً.
 // الرسالة نفسها تذكر اسم المحل، فلا حاجة له في الرابط.
-const welcomeLink = (lead, siteUrl) => normSiteUrl(siteUrl) + '/hello/';
+// عميل له قطاع: الرابط يفتح صفحة قطاعه مع رمز حملة (القطاع-المدينة-الدفعة) فيظهر مصدر الطلب في رسالة واتساب الواردة.
+// غيره: الصفحة الترحيبية كما كانت.
+const CITY_CODES = { 'جدة': 'jed', 'الرياض': 'ruh', 'مكة': 'mak', 'مكة المكرمة': 'mak', 'المدينة': 'med', 'المدينة المنورة': 'med', 'الدمام': 'dmm', 'الخبر': 'khb', 'الطائف': 'taf', 'أبها': 'abh', 'تبوك': 'tbk', 'بريدة': 'buq', 'حائل': 'hal', 'جازان': 'jaz', 'نجران': 'nej' };
+const campaignOf = lead => {
+  const s = sectorOfCategory(lead && lead.category); if (!s) return '';
+  const city = CITY_CODES[String((lead && lead.city) || '').trim()] || '', b = Number(lead && lead.batch);
+  return normCampaign([s, city, b > 0 && b < 1000 ? 'b' + Math.floor(b) : ''].filter(Boolean).join('-'));
+};
+const welcomeLink = (lead, siteUrl) => {
+  const s = sectorOfCategory(lead && lead.category), c = campaignOf(lead);
+  return normSiteUrl(siteUrl) + (s ? sectorPath(s) + (c ? '?c=' + c : '') : '/hello/');
+};
 const PROFILE_PATH = '/profile.pdf';
 const profileLink = siteUrl => normSiteUrl(siteUrl) + PROFILE_PATH;
 function siteMessage(lead, siteUrl) {
@@ -1234,12 +1326,15 @@ function exportCsv(leads) {
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* التخزين غير متاح */ } },
   };
   let lang = ls.get('lang') === 'en' ? 'en' : 'ar';
+  // رمز الحملة: ?c=clinics-jed-7 يُحفظ ويلحق بوسم [ref:...] في رسائل واتساب من الموقع، فنعرف مصدر كل طلب.
+  try { const c = normCampaign(new URLSearchParams(location.search).get('c')); if (c) ls.set('ref', c); } catch (e) { /* رابط تالف */ }
+  const waRef = (phone, text, page) => waLink(phone, text + refTag(page || '', ls.get('ref') || ''));
   // إعداد يملؤه عبدالله: أعمال وآراء حقيقية بموافقة أصحابها، صورته، حساباته. الفارغ لا يُعرض أبداً.
   const SITE_CONFIG = {"profiles":{},"works":[],"testimonials":[],"portrait":null};
   const CFG = Object.assign({ profiles: {}, works: [], testimonials: [], portrait: null }, SITE_CONFIG || {});
   const PRE = window.__PRERENDER || null;                                   // أثناء البناء: عرض مسبق لمسار محدد
   const PATHMODE = !!PRE || !!document.querySelector('meta[name="path-mode"]'); // نشر عام: روابط حقيقية. Artifact: هاش
-  const hrefOf = r => (PATHMODE ? (r === 'home' ? '/' : '/' + r + '/') : '#' + r);
+  const hrefOf = r => (PATHMODE ? (r === 'home' ? '/' : r.startsWith('for-') ? sectorPath(r.slice(4)) : '/' + r + '/') : '#' + r);
   const isHttps = u => /^https:\/\/[^\s"'<>]+$/.test(String(u || ''));
 
   /* ═════ النصوص: عربي أصل، وإنجليزي مقابل ═════ */
@@ -1442,6 +1537,23 @@ function exportCsv(leads) {
   };
   const head = (h, p) => `<section class="pagehead"><h1>${esc(h)}</h1>${p ? `<p class="lede">${esc(p)}</p>` : ''}</section>`;
 
+  /* ═════ صفحات القطاعات (/for/<قطاع>/) ═════ */
+  const SECTOR_UI = {
+    ar: { painH: 'وش يتعبك اليوم؟', getH: 'وش تحصل عليه', ctaH: 'تبغى موقعك؟', ctaP: 'أرسل لي اسم نشاطك على واتساب وأرد عليك بخطوات واضحة وسعر معلن. وتقدر تجرب تبني نموذج بنفسك قبل.', try: 'جرّب تبني نموذج', sectorsH: 'حلول حسب نشاطك' },
+    en: { painH: 'What slows you down today?', getH: 'What you get', ctaH: 'Want your website?', ctaP: 'Send me your business name on WhatsApp and I will reply with clear steps and a published price. You can also try building a draft yourself first.', try: 'Try building a draft', sectorsH: 'Solutions by business type' },
+  };
+  const sectorMeta = r => (r.startsWith('for-') && SECTORS[r.slice(4)] ? SECTORS[r.slice(4)][lang].meta : null);
+  function sectorView(slug) {
+    const S = SECTORS[slug][lang], u = SECTOR_UI[lang];
+    return `${head(S.title, S.lede)}
+      <section class="s first"><div class="sh"><h2>${esc(u.painH)}</h2></div>${S.pains.map(x => `<p class="note">${esc(x)}</p>`).join('')}</section>
+      <section class="s"><div class="sh"><h2>${esc(u.getH)}</h2></div><ul class="ticks">${S.gets.map(x => `<li>${CHECK}<span>${esc(x)}</span></li>`).join('')}</ul></section>
+      <section class="s"><div class="sh"><h2>${t().pkgH}</h2><p class="lede">${esc(t().pkgP)}</p></div><div class="plans">${PACKAGES.map((p, i) => plan(p, i === 0)).join('')}</div></section>
+      <section class="s"><div class="sh"><h2>${t().stepsH}</h2></div><ol class="steps4">${t().steps.map((x, i) => `<li><span class="n num">${num(i + 1)}</span><b>${esc(x[0])}</b><span class="t">${esc(x[1])}</span></li>`).join('')}</ol></section>
+      <section class="s"><div class="callout"><div><h2>${esc(u.ctaH)}</h2><p>${esc(u.ctaP)}</p></div><div class="cta"><a class="btn primary" href="${waRef(OWNER.phone, S.msg + ' (' + S.name + ')', 'for-' + slug)}" target="_blank" rel="noopener">${t().wa}</a><a class="btn" href="#try">${esc(u.try)}</a></div></div></section>`;
+  }
+  const sectorsHtml = () => `<section class="s"><div class="sh"><h2>${esc(SECTOR_UI[lang].sectorsH)}</h2></div><div class="cta" style="flex-wrap:wrap">${SECTOR_SLUGS.map(k => `<a class="btn" href="#for-${k}">${esc(SECTORS[k][lang].name)}</a>`).join('')}</div></section>`;
+
   /* ═════ العروض ═════ */
   const VIEWS = {
     home() {
@@ -1474,14 +1586,14 @@ function exportCsv(leads) {
             <button type="button" class="btn primary" id="o-send">${esc(o.send)}</button>
             <pre class="opre" id="o-pre" hidden></pre></div></div></section>
         <section class="s"><div class="sh"><h2>${esc(o.dealH)}</h2></div><ol class="steps4 steps3">${o.deal.map((x, i) => `<li><span class="n num">${num(i + 1)}</span><b>${esc(x[0])}</b><span class="t">${esc(x[1])}</span></li>`).join('')}</ol></section>
-        <section class="s"><div class="callout"><div><h2>${esc(o.ctaH)}</h2><p>${esc(o.ctaP)}</p></div><a class="btn primary" id="o-wa" href="${waLink(OWNER.phone, o.waMsg(name))}" target="_blank" rel="noopener">${esc(o.cta)}</a></div></section>`;
+        <section class="s"><div class="callout"><div><h2>${esc(o.ctaH)}</h2><p>${esc(o.ctaP)}</p></div><a class="btn primary" id="o-wa" href="${waRef(OWNER.phone, o.waMsg(name))}" target="_blank" rel="noopener">${esc(o.cta)}</a></div></section>`;
     },
     hello() {
       const h = t().hello, name = visitorName();
       if (name && !B.name) { B.name = name; saveB(); }
       return `<section class="hero" style="grid-template-columns:1fr">
           <div><h1>${name ? esc(h.hi) + ' ' + esc(name) : esc(h.hiNo)}</h1><p class="lede">${esc(h.lede)}</p>
-          <div class="cta"><a class="btn primary" href="#try">${t().ctaA}</a><a class="btn" href="${waLink(OWNER.phone, t().waHello)}" target="_blank" rel="noopener">${t().wa}</a></div></div></section>
+          <div class="cta"><a class="btn primary" href="#try">${t().ctaA}</a><a class="btn" href="${waRef(OWNER.phone, t().waHello)}" target="_blank" rel="noopener">${t().wa}</a></div></div></section>
         <section class="s" style="padding-block-start:8px"><div class="sh"><h2>${h.stepsH}</h2></div>
           <ol class="steps4 steps3">${h.steps.map((x, i) => `<li><span class="n num">${num(i + 1)}</span><b>${esc(x[0])}</b><span class="t">${esc(x[1])}</span></li>`).join('')}</ol></section>
         <div class="trust" style="margin-block-start:56px">${t().trust.map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>
@@ -1492,6 +1604,7 @@ function exportCsv(leads) {
       return `${head(t().nav.services, t().pkgP)}
         <section class="s first"><div class="plans">${PACKAGES.map((p, i) => plan(p, i === 0)).join('')}</div>
         <div class="maint"><b>${esc(MAINTENANCE[lang])}</b><span class="num">${MAINTENANCE.fromPrice ? t().from + ' ' : ''}${esc(priceText(MAINTENANCE.price))} · ${esc(t().maintP)}</span></div></section>
+        ${sectorsHtml()}
         <section class="s"><div class="sh"><h2>${t().promH}</h2></div>${promisesHtml()}</section>`;
     },
     work() {
@@ -1503,7 +1616,7 @@ function exportCsv(leads) {
     about() {
       return `<section class="about"><div><div class="role">${esc(t().aboutRole)}</div><h1>${esc(t().aboutH)}</h1>
           <div class="ps">${t().aboutP.map(p => `<p class="lede">${esc(p)}</p>`).join('')}</div>
-          <div class="copyrow" style="margin-block-start:28px"><a class="btn primary" href="${waLink(OWNER.phone, t().waHello)}" target="_blank" rel="noopener">${t().wa}</a><a class="btn" href="#clients">${t().ctaB}</a></div></div>
+          <div class="copyrow" style="margin-block-start:28px"><a class="btn primary" href="${waRef(OWNER.phone, t().waHello)}" target="_blank" rel="noopener">${t().wa}</a><a class="btn" href="#clients">${t().ctaB}</a></div></div>
         <div>${CFG.portrait && /^[a-z0-9._\-]+$/i.test(CFG.portrait) ? `<img class="portrait-img" src="${esc(CFG.portrait)}" alt="${esc(t().aboutH)}" style="margin-block-end:24px">` : ''}<div class="facts-l">${t().aboutFacts.map(f => `<div><span>${esc(f[0])}</span><span>${esc(f[1])}</span></div>`).join('')}</div></div></section>
         ${testimonialsHtml()}
         <section class="s"><div class="sh"><h2>${t().promH}</h2></div>${promisesHtml()}</section>`;
@@ -1644,7 +1757,7 @@ function exportCsv(leads) {
     const upd = () => {
       const m = requestMessage();
       $('#preview').textContent = m;
-      $('#wa').setAttribute('href', waLink(OWNER.phone, m));
+      $('#wa').setAttribute('href', waRef(OWNER.phone, m));
     };
     form.addEventListener('input', upd);
     form.addEventListener('change', upd);
@@ -1692,7 +1805,7 @@ function exportCsv(leads) {
   function bindOrder() {
     const f = $('#oform'); if (!f) return;
     const o = ORD[lang], keep = () => ls.set('order', JSON.stringify({ name: OB.name, kind: OB.kind }));
-    $('#o-name').addEventListener('input', e => { OB.name = e.target.value.slice(0, 40); keep(); $('#o-title').textContent = OB.name || o.shop; $('#o-wa').setAttribute('href', waLink(OWNER.phone, o.waMsg(OB.name))); });
+    $('#o-name').addEventListener('input', e => { OB.name = e.target.value.slice(0, 40); keep(); $('#o-title').textContent = OB.name || o.shop; $('#o-wa').setAttribute('href', waRef(OWNER.phone, o.waMsg(OB.name))); });
     $('#o-kind').addEventListener('change', e => { OB.kind = e.target.value; OB.qty = {}; keep(); render(); });
     document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
       const i = Number(b.getAttribute('data-q')); OB.qty[i] = Math.max(0, Math.min(20, (OB.qty[i] || 0) + Number(b.getAttribute('data-d'))));
@@ -1705,11 +1818,14 @@ function exportCsv(leads) {
     });
   }
 
+  SECTOR_SLUGS.forEach(k => { VIEWS['for-' + k] = () => sectorView(k); });
+
   /* ═════ الإطار ═════ */
   function routeName() {
     if (PRE) return PRE.route;
     if (PATHMODE) {
-      const seg = location.pathname.replace(/^\/|\/$/g, '').split('/')[0];
+      const segs = location.pathname.replace(/^\/|\/$/g, '').split('/'), seg = segs[0];
+      if (seg === 'for' && segs[1] && VIEWS['for-' + segs[1]]) return 'for-' + segs[1];
       if (seg && VIEWS[seg]) return seg;
       const h = (location.hash || '').replace('#', ''); // روابط قديمة بالهاش على الجذر
       return VIEWS[h] ? h : 'home';
@@ -1719,7 +1835,7 @@ function exportCsv(leads) {
   function go(r) { if (PATHMODE) { history.pushState(null, '', hrefOf(r)); render(); window.scrollTo(0, 0); } else location.hash = '#' + r; }
   const PROFILE_NAMES = { instagram: 'Instagram', snapchat: 'Snapchat', tiktok: 'TikTok', linkedin: 'LinkedIn', x: 'X', youtube: 'YouTube' };
   function setMeta(r) {
-    const m = (t().meta[r] || t().meta.home);
+    const m = (t().meta[r] || sectorMeta(r) || t().meta.home);
     document.title = m[0];
     let md = document.querySelector('meta[name="description"]');
     if (!md) { md = document.createElement('meta'); md.setAttribute('name', 'description'); document.head.append(md); }
@@ -1737,7 +1853,7 @@ function exportCsv(leads) {
     $('#view').innerHTML = VIEWS[r]();
     $('#foot').innerHTML = `<div><div class="brand" style="margin-block-end:12px"><span class="mark" aria-hidden="true">ح</span><b style="color:var(--ink)">${lang === 'ar' ? 'عبدالله الحربي' : 'Abdullah Alharbi'}</b></div><p>${esc(t().footAbout)}</p></div>
       <div><h2>${t().footPages}</h2>${Object.keys(t().nav).map(k => `<a href="#${k}">${esc(t().nav[k])}</a>`).join('')}<a href="#privacy">${esc(t().privacyL)}</a></div>
-      <div><h2>${t().footContact}</h2><a href="${waLink(OWNER.phone, t().waHello)}" target="_blank" rel="noopener">${t().wa}</a><span class="ltr num" dir="ltr">${esc(OWNER.phone)}</span>${PATHMODE ? `<a href="/profile.pdf" target="_blank" rel="noopener">${t().pdf}</a>` : ''}${Object.keys(PROFILE_NAMES).filter(k => isHttps((CFG.profiles || {})[k])).map(k => `<a href="${esc(CFG.profiles[k])}" target="_blank" rel="noopener me">${PROFILE_NAMES[k]}</a>`).join('')}<p style="margin-block-start:12px">${esc(t().rights)}</p></div>`;
+      <div><h2>${t().footContact}</h2><a href="${waRef(OWNER.phone, t().waHello)}" target="_blank" rel="noopener">${t().wa}</a><span class="ltr num" dir="ltr">${esc(OWNER.phone)}</span>${PATHMODE ? `<a href="/profile.pdf" target="_blank" rel="noopener">${t().pdf}</a>` : ''}${Object.keys(PROFILE_NAMES).filter(k => isHttps((CFG.profiles || {})[k])).map(k => `<a href="${esc(CFG.profiles[k])}" target="_blank" rel="noopener me">${PROFILE_NAMES[k]}</a>`).join('')}<p style="margin-block-start:12px">${esc(t().rights)}</p></div>`;
     if (PATHMODE) document.querySelectorAll('a[href^="#"]').forEach(a => { const r = a.getAttribute('href').slice(1); if (VIEWS[r]) { a.setAttribute('href', hrefOf(r)); a.setAttribute('data-route', r); } });
     document.querySelectorAll('[data-pkg]').forEach(a => a.addEventListener('click', () => ls.set('pkg', a.getAttribute('data-pkg'))));
     bindRequest();
