@@ -466,6 +466,20 @@ const SERVICE_LEVELS = [
     en: { name: 'Full operation', tag: 'For higher volume', items: ['Everything above', 'More than one channel', 'Wider coverage as agreed', 'A regular review meeting', 'Export to your system'] } },
 ];
 
+// كيف تمشي الخدمة يومياً، ووش نحتاج من العميل. وصف لما نلتزم به فقط: بلا أرقام ولا وعود نتيجة.
+const SERVICE_DAY = [
+  { ar: ['يوصل السؤال', 'عميلكم يراسلكم على قناتكم المعتادة، ما يتغير عليه شي.'], en: ['A question arrives', 'Your customer writes on your usual channel. Nothing changes for them.'] },
+  { ar: ['نرد بأسلوبكم', 'من النصوص اللي اعتمدتوها. وما ليس فيها نرفعه لكم قبل ما نجاوب.'], en: ['We reply in your voice', 'From texts you approved. Anything else comes to you first.'] },
+  { ar: ['نسجل ونحدد الخطوة', 'كل عميل له سطر: وش يبغى، وين وصل، ومتى نرجع له.'], en: ['We record the next step', 'Each customer has a line: what they want, where they are, when we return.'] },
+  { ar: ['نتابع ونبلغكم', 'نرجع للمهتم في موعده، ويوصلكم تقرير بالمفتوح والمقفل وأسبابه.'], en: ['We follow up and report', 'We return on time, and you get a report of open and closed, with reasons.'] },
+];
+const SERVICE_NEEDS = [
+  { ar: 'خدماتكم وأسعاركم كما تقولونها للعميل', en: 'Your services and prices as you tell customers' },
+  { ar: 'ساعات عملكم ومواقعكم', en: 'Your hours and locations' },
+  { ar: 'الأسئلة اللي تتكرر عليكم', en: 'The questions you hear most' },
+  { ar: 'شخص واحد عندكم للقرارات', en: 'One person on your side for decisions' },
+];
+
 const SERVICE_FAQ = [
   { q: { ar: 'كم السعر؟', en: 'How much?' }, a: { ar: 'يعتمد على نشاطكم وعدد الرسائل وساعات التغطية. نرسله في عرض مكتوب قبل أي التزام.', en: 'It depends on your business, message volume and coverage hours. You get a written quote before any commitment.' } },
   { q: { ar: 'هل تضمنون مبيعات أكثر؟', en: 'Do you guarantee more sales?' }, a: { ar: 'لا. نلتزم بالرد والمتابعة والتسجيل، والنتيجة تعتمد أيضاً على خدمتكم وسعركم.', en: 'No. We commit to replying, following up and recording. Results also depend on your service and price.' } },
@@ -544,6 +558,7 @@ const waLink = (phone, text) => {
       ctaA: 'كلّمني على واتساب', ctaB: 'شوف مستويات الخدمة',
       trust: [['بأسلوبكم', 'نصوص الرد تعتمدونها'], ['موثّق', 'كل رد ومتابعة في سجل'], ['ملككم', 'بيانات عملائكم تُصدَّر متى طلبتم']],
       getH: 'وش تستلمون', gets: ['ردود على الأسئلة المتكررة بنصوص معتمدة', 'رفع ما يحتاج قراركم لكم، بدون وعود من عندنا', 'مرحلة وموعد متابعة لكل عميل', 'خط مبيعات يبين المفتوح والمقفل', 'تقرير دوري بالاستفسارات وأسبابها', 'تصدير إلى Excel أو أودو أو سيلس فورس'],
+      dayH: 'كيف تمشي الخدمة', needH: 'وش نحتاج منكم', filesH: 'ملفات للمشاركة', filesP: 'أرسلوها لشريككم أو لصاحب القرار.', fileProfile: 'التعريف بالخدمة (PDF)', filePackages: 'الباقات (PDF)',
       stepsH: 'كيف نشتغل', steps: [['مكالمة قصيرة', 'نفهم شغلكم ومن وين تجيكم الرسائل.'], ['عرض مكتوب', 'النطاق وساعات التغطية والسعر، قبل أي التزام.'], ['تجربة قصيرة', 'قناة واحدة، ونصوص تعتمدونها قبل أول رد.'], ['اشتراك شهري', 'تشغيل وتقرير، وتوقفونه حسب الاتفاق.']],
       lvlH: 'مستويات الخدمة', lvlP: 'السعر حسب نشاطكم وعدد الرسائل وساعات التغطية، ونرسله في عرض مكتوب.', ask: 'اطلب عرضاً',
       notH: 'خارج الخدمة', nots: ['المكالمات الباردة', 'إدارة الإعلانات', 'تحصيل الأموال', 'ضمان حجم مبيعات'],
@@ -585,6 +600,7 @@ const waLink = (phone, text) => {
       ctaA: 'Message me on WhatsApp', ctaB: 'See service levels',
       trust: [['Your voice', 'Reply texts approved by you'], ['On record', 'Every reply and follow-up'], ['Yours', 'Export your customer data any time']],
       getH: 'What you get', gets: ['Replies to common questions using approved texts', 'Anything needing your decision goes to you; we make no promises for you', 'A stage and follow-up date for every customer', 'A pipeline of open and closed deals', 'A periodic report of enquiries and reasons', 'Export to Excel, Odoo or Salesforce'],
+      dayH: 'How the service runs', needH: 'What we need from you', filesH: 'Files to share', filesP: 'Send them to your partner or decision maker.', fileProfile: 'Service profile (Arabic PDF)', filePackages: 'Packages (Arabic PDF)',
       stepsH: 'How we work', steps: [['A short call', 'We learn your business and where messages come from.'], ['A written quote', 'Scope, coverage hours and price, before any commitment.'], ['A short trial', 'One channel, with texts you approve before the first reply.'], ['Monthly subscription', 'Operation and reports; you stop it as agreed.']],
       lvlH: 'Service levels', lvlP: 'Priced by your business, message volume and coverage hours, in a written quote.', ask: 'Request a quote',
       notH: 'Not included', nots: ['Cold calling', 'Running ads', 'Collecting money', 'Guaranteed sales volume'],
@@ -621,7 +637,9 @@ const waLink = (phone, text) => {
   const steps = () => sec(t().stepsH, `<ol class="steps4">${t().steps.map((s, i) => `<li><span class="n num">${num(i + 1)}</span><b>${esc(s[0])}</b><span class="t">${esc(s[1])}</span></li>`).join('')}</ol>`);
   const waBtn = (text, page, label) => `<a class="btn primary" href="${waRef(text, page)}" target="_blank" rel="noopener">${esc(label)}</a>`;
   const callout = (text, page) => `<section class="s"><div class="callout"><div><h2>${esc(t().ctaH)}</h2><p>${esc(t().ctaP)}</p></div>${waBtn(text || t().waHello, page, t().wa)}</div></section>`;
-  const levels = () => sec(t().lvlH, `<div class="plans three">${SERVICE_LEVELS.map((l, i) => `<article class="plan ${i === 0 ? 'first' : ''}"><div><h3 class="pt">${esc(l[lang].name)}</h3><p class="tag">${esc(l[lang].tag)}</p></div><ul>${l[lang].items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${waBtn(t().waHello + ' · ' + l[lang].name, 'services', t().ask)}</article>`).join('')}</div>`, t().lvlP);
+  const day = () => sec(t().dayH, `<ol class="steps4">${SERVICE_DAY.map((s, i) => `<li><span class="n num">${num(i + 1)}</span><b>${esc(s[lang][0])}</b><span class="t">${esc(s[lang][1])}</span></li>`).join('')}</ol>`) + sec(t().needH, ticks(SERVICE_NEEDS.map(x => x[lang])));
+  const files = () => !PATHMODE ? '' : sec(t().filesH, `<p class="files"><a class="btn" href="/profile.pdf" download>${esc(t().fileProfile)}</a> <a class="btn" href="/packages.pdf" download>${esc(t().filePackages)}</a></p>`, t().filesP);
+  const levels = (bare) => sec(bare ? '' : t().lvlH, `<div class="plans three">${SERVICE_LEVELS.map((l, i) => `<article class="plan ${i === 0 ? 'first' : ''}"><div><h3 class="pt">${esc(l[lang].name)}</h3><p class="tag">${esc(l[lang].tag)}</p></div><ul>${l[lang].items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${waBtn(t().waHello + ' · ' + l[lang].name, 'services', t().ask)}</article>`).join('')}</div>`, bare ? '' : t().lvlP);
   const sectors = () => sec(t().secH, `<div class="plans sectors">${SECTOR_SLUGS.map(k => `<article class="plan"><h3 class="pt">${esc(SECTORS[k][lang].name)}</h3><p class="meta">${esc(SECTORS[k][lang].title)}</p><a class="btn sm" href="#for-${k}" aria-label="${esc(t().more)}: ${esc(SECTORS[k][lang].name)}">${esc(t().more)}</a></article>`).join('')}</div>`, t().secP);
   const faq = () => sec(t().faqH, SERVICE_FAQ.map(q => `<details><summary>${esc(q.q[lang])}</summary><p>${esc(q.a[lang])}</p></details>`).join(''));
   // لا يُعرض عمل ولا رأي إلا بموافقة صاحبه من site.config.json.
@@ -643,7 +661,7 @@ const waLink = (phone, text) => {
     home: () => hero(t().heroH, t().heroP, 'home')
       + `<div class="facts">${t().trust.map(x => `<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`
       + sec(t().getH, ticks(t().gets)) + steps() + levels() + sectors() + proof() + callout(null, 'home'),
-    services: () => head(t().lvlH, t().lvlP) + levels() + sec(t().getH, ticks(t().gets)) + sec(t().notH, ticks(t().nots)) + steps() + sectors() + faq() + callout(null, 'services'),
+    services: () => head(t().lvlH, t().lvlP) + levels(true) + day() + sec(t().getH, ticks(t().gets)) + sec(t().notH, ticks(t().nots)) + steps() + files() + sectors() + faq() + callout(null, 'services'),
     for: () => head(t().secH, t().secP) + sectors() + callout(null, 'for'),
     about: () => `${head(t().aboutH, t().brandSub)}<section class="s first"><div class="prose">${t().aboutP.map(x => `<p>${esc(x)}</p>`).join('')}</div></section>`
       + sec(t().secH, `<table class="pay"><tbody>${t().aboutFacts.map(f => `<tr><th>${esc(f[0])}</th><td>${esc(f[1])}</td></tr>`).join('')}</tbody></table>`) + callout(null, 'about'),
